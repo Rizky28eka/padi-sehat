@@ -1,0 +1,15 @@
+# Konfigurasi dasar. Nilai angka adalah titik awal untuk dicoba, bukan hasil.
+experiment: padi-sehat-baseline
+architecture: mobilenet_v3_small
+image_size: 224
+epochs: 20
+batch_size: 32
+seed: 42
+classes:
+  - healthy
+  - blast
+  - bacterial_leaf_blight
+  - brown_spot
+split:
+  by: source   # pisah menurut sumber foto agar data latih dan uji tidak bocor
+  test_fraction: 0.2

@@ -1,0 +1,29 @@
+[project]
+name = "padi-sehat-training"
+version = "0.1.0"
+description = "Kerangka pipeline pelatihan dan evaluasi model penyakit daun padi"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6.0"]
+
+# Dependensi berat sengaja opsional agar kerangka ringan dipasang dan diuji.
+[project.optional-dependencies]
+train = ["torch", "torchvision", "mlflow", "scikit-learn", "numpy"]
+export = ["tensorflow", "ai-edge-torch"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["padi_training*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
